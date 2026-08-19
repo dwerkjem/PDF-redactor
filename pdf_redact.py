@@ -1,18 +1,24 @@
 #!/usr/bin/env python3
+# /// script
+# requires-python = ">=3.13"
+# dependencies = ["pymupdf"]
+# ///
 """
-pdf-redact.py - review and genuinely remove sensitive text from a PDF.
+pdf_redact.py - review and genuinely remove sensitive text from a PDF.
 
 Deletes underlying text objects rather than drawing boxes over them, strips
 metadata, then re-extracts text from its own output and rescans to prove the
 removal worked.
 
-Usage:
-    uv run --with pymupdf pdf-redact.py in.pdf out.pdf            # interactive
-    uv run --with pymupdf pdf-redact.py in.pdf out.pdf --names    # + name guesses
-    uv run --with pymupdf pdf-redact.py in.pdf out.pdf --auto     # no prompts
-    uv run --with pymupdf pdf-redact.py in.pdf out.pdf --dry-run
+Usage (installed):
+    uv run pdf-redact in.pdf out.pdf            # interactive
+    uv run pdf-redact in.pdf out.pdf --names    # + name guesses
+    uv run pdf-redact in.pdf out.pdf --auto     # no prompts
+    uv run pdf-redact in.pdf out.pdf --dry-run
 
-    python3 pdf-redact.py --scan-text notes.txt                   # no pymupdf
+Usage (standalone, no checkout needed - deps come from the header above):
+    uv run pdf_redact.py in.pdf out.pdf
+    uv run pdf_redact.py --scan-text notes.txt   # text mode, pymupdf unused
 
 Interactive keys:
     y  redact this          n  keep this
@@ -264,7 +270,7 @@ def main():
         try:
             import fitz as pymupdf
         except ImportError:
-            sys.exit("need pymupdf:  uv run --with pymupdf pdf-redact.py ...")
+            sys.exit("need pymupdf:  uv sync   (or: uv run pdf_redact.py ...)")
 
     doc = pymupdf.open(args.src)
     pages = [p.get_text() for p in doc]
@@ -311,6 +317,7 @@ def main():
         page.apply_redactions()
 
     doc.set_metadata({})
+    doc.del_xml_metadata()   # set_metadata leaves the XMP packet intact
     doc.set_toc([])
     doc.save(args.dst, garbage=4, deflate=True, clean=True)
     doc.close()

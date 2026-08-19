@@ -1,0 +1,24 @@
+[project]
+name = "pdf-redactor"
+version = "0.1.0"
+description = "Review and genuinely remove sensitive text from a PDF, then verify it is gone"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = ["pymupdf"]
+
+[project.scripts]
+pdf-redact = "pdf_redact:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+only-include = ["pdf_redact.py"]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
