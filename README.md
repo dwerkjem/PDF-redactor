@@ -158,7 +158,7 @@ Read these before trusting the output with anything that matters.
 
 ```sh
 uv sync            # install runtime + dev dependencies
-uv run pytest      # 45 tests
+uv run pytest      # 47 tests
 uv run pytest -q tests/test_cli.py
 ```
 
@@ -171,6 +171,7 @@ tests/test_patterns.py detection, severity, dedupe, page tracking
 tests/test_review.py   the interactive loop, key by key
 tests/test_cli.py      end-to-end PDF redaction, metadata, verification
 tests/test_text_mode.py --scan-text
+tests/test_layout.py   kept text stays put; both dependency lists match
 ```
 
 The end-to-end tests build a PDF with pymupdf, redact it, and re-extract the
@@ -178,3 +179,10 @@ text to confirm the strings are actually gone; one test disables
 `apply_redactions` to confirm the verification step catches a silent failure.
 
 `uv.lock` is committed — `uv sync` reproduces the exact environment.
+
+PyMuPDF stays below version 2. From 2.0 to 2.3, the newest when this was
+written, what's left of a line after a redaction moves, so the black box can
+cover the start of the next word. The approved text is still removed. Before raising
+the limit, run `tests/test_layout.py` on the new version. The limit is in two
+places, `pyproject.toml` and the script header, and a test checks that they
+match.
