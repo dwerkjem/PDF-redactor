@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # /// script
 # requires-python = ">=3.13"
-# dependencies = ["pymupdf"]
+# dependencies = ["pymupdf>=1.27,<2"]
 # ///
 """
 pdf_redact.py - review and genuinely remove sensitive text from a PDF.

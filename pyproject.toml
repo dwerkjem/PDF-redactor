@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "Review and genuinely remove sensitive text from a PDF, then verify it is gone"
 readme = "README.md"
 requires-python = ">=3.13"
-dependencies = ["pymupdf"]
+dependencies = ["pymupdf>=1.27,<2"]
 
 [project.scripts]
 pdf-redact = "pdf_redact:main"
